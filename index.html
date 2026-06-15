@@ -8,44 +8,87 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Jogo da Velha</h1>
-      <p class="subtitle">X vs O — quem vence?</p>
-    </header>
+    <section class="welcome-screen" id="welcome-screen">
+      <header>
+        <h1>Jogo da Velha</h1>
+        <p class="subtitle">Configure sua partida antes de começar</p>
+      </header>
 
-    <div class="scoreboard">
-      <div class="score-card player-x">
-        <span class="score-label">Jogador X</span>
-        <span class="score-value" id="score-x">0</span>
+      <form class="welcome-form" id="welcome-form">
+        <div class="form-group">
+          <label for="player-name">Seu nome</label>
+          <input
+            type="text"
+            id="player-name"
+            name="player-name"
+            placeholder="Digite seu nome"
+            maxlength="20"
+            required
+            autocomplete="name"
+          >
+        </div>
+
+        <fieldset class="form-group symbol-choice">
+          <legend>Com qual símbolo você quer jogar?</legend>
+          <div class="symbol-options">
+            <label class="symbol-option">
+              <input type="radio" name="player-symbol" value="X" checked>
+              <span class="symbol-btn symbol-x">X</span>
+              <span class="symbol-hint">Começa a partida</span>
+            </label>
+            <label class="symbol-option">
+              <input type="radio" name="player-symbol" value="O">
+              <span class="symbol-btn symbol-o">O</span>
+              <span class="symbol-hint">Adversário começa</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <button type="submit" class="btn btn-primary btn-start">Iniciar jogo</button>
+      </form>
+    </section>
+
+    <section class="game-screen hidden" id="game-screen">
+      <header>
+        <h1>Jogo da Velha</h1>
+        <p class="subtitle" id="game-subtitle">X vs O — quem vence?</p>
+      </header>
+
+      <div class="scoreboard">
+        <div class="score-card player-x">
+          <span class="score-label" id="label-x">Jogador X</span>
+          <span class="score-value" id="score-x">0</span>
+        </div>
+        <div class="score-card draws">
+          <span class="score-label">Empates</span>
+          <span class="score-value" id="score-draw">0</span>
+        </div>
+        <div class="score-card player-o">
+          <span class="score-label" id="label-o">Jogador O</span>
+          <span class="score-value" id="score-o">0</span>
+        </div>
       </div>
-      <div class="score-card draws">
-        <span class="score-label">Empates</span>
-        <span class="score-value" id="score-draw">0</span>
+
+      <div class="status" id="status"></div>
+
+      <div class="board" id="board">
+        <button class="cell" data-index="0" aria-label="Célula 1"></button>
+        <button class="cell" data-index="1" aria-label="Célula 2"></button>
+        <button class="cell" data-index="2" aria-label="Célula 3"></button>
+        <button class="cell" data-index="3" aria-label="Célula 4"></button>
+        <button class="cell" data-index="4" aria-label="Célula 5"></button>
+        <button class="cell" data-index="5" aria-label="Célula 6"></button>
+        <button class="cell" data-index="6" aria-label="Célula 7"></button>
+        <button class="cell" data-index="7" aria-label="Célula 8"></button>
+        <button class="cell" data-index="8" aria-label="Célula 9"></button>
       </div>
-      <div class="score-card player-o">
-        <span class="score-label">Jogador O</span>
-        <span class="score-value" id="score-o">0</span>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="restart-btn">Nova partida</button>
+        <button class="btn btn-secondary" id="reset-scores-btn">Zerar placar</button>
+        <button class="btn btn-secondary" id="change-player-btn">Trocar jogador</button>
       </div>
-    </div>
-
-    <div class="status" id="status">Vez do jogador <strong>X</strong></div>
-
-    <div class="board" id="board">
-      <button class="cell" data-index="0" aria-label="Célula 1"></button>
-      <button class="cell" data-index="1" aria-label="Célula 2"></button>
-      <button class="cell" data-index="2" aria-label="Célula 3"></button>
-      <button class="cell" data-index="3" aria-label="Célula 4"></button>
-      <button class="cell" data-index="4" aria-label="Célula 5"></button>
-      <button class="cell" data-index="5" aria-label="Célula 6"></button>
-      <button class="cell" data-index="6" aria-label="Célula 7"></button>
-      <button class="cell" data-index="7" aria-label="Célula 8"></button>
-      <button class="cell" data-index="8" aria-label="Célula 9"></button>
-    </div>
-
-    <div class="actions">
-      <button class="btn btn-primary" id="restart-btn">Nova partida</button>
-      <button class="btn btn-secondary" id="reset-scores-btn">Zerar placar</button>
-    </div>
+    </section>
   </div>
 
   <script src="script.js"></script>
